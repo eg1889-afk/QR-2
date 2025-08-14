@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>주행 제어</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffffff;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+        .container {
+            width: 80%;
+            max-width: 600px;
+        }
+        h2 {
+            font-size: 2em;
+            color: #333;
+        }
+        .button {
+            padding: 15px 30px;
+            font-size: 1.5em;
+            color: #fff;
+            background-color: #007bff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .button:hover {
+            background-color: #0056b3;
+        }
+        .message {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="message-area" class="message">
+        </div>
+    <div id="button-area">
+        </div>
+</div>
+
+<script>
+    const messageArea = document.getElementById('message-area');
+    const buttonArea = document.getElementById('button-area');
+    
+    // 사운드 재생 함수 (Chrome, Safari 등에서 자동 재생 정책으로 인해 사용자 상호작용 후 재생 가능)
+    function playSound(text) {
+        const synth = window.speechSynthesis;
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'ko-KR';
+        synth.speak(utterance);
+    }
+    
+    // 초기 화면
+    function showStartScreen() {
+        const message = "주행을 원하시면 버튼을 눌러주세요.";
+        messageArea.innerHTML = `<h2>${message}</h2>`;
+        playSound(message);
+        
+        buttonArea.innerHTML = `<button class="button" onclick="startDrive()">주행 시작</button>`;
+    }
+    
+    // 주행 시작 화면
+    function startDrive() {
+        const message = "주행을 시작하려면 오른쪽 레버를 아래로 당겨주세요.";
+        messageArea.innerHTML = `<h2>${message}</h2>`;
+        playSound(message);
+        buttonArea.innerHTML = '';
+        
+        setTimeout(() => {
+            showEndScreen();
+        }, 8000); // 8초 후 다음 화면으로 전환
+    }
+    
+    // 주행 종료 화면
+    function showEndScreen() {
+        const message = "주행을 종료하고 싶으시면 버튼을 눌러주세요.";
+        messageArea.innerHTML = `<h2>${message}</h2>`;
+        buttonArea.innerHTML = `<button class="button" onclick="endDrive()">주행 종료</button>`;
+    }
+    
+    // 주행 완전 종료 및 주차 화면
+    function endDrive() {
+        const message = "주행을 완전히 종료하며 주차를 완료하고 싶으시면, 왼쪽 레버를 아래로 당겨주세요.";
+        messageArea.innerHTML = `<h2>${message}</h2>`;
+        playSound(message);
+        buttonArea.innerHTML = '';
+    }
+    
+    // 페이지 로드 시 초기 화면 호출
+    document.addEventListener('DOMContentLoaded', showStartScreen);
+    
+</script>
+
+</body>
+</html>
